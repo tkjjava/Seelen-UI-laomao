@@ -52,7 +52,14 @@ jobs:
       - name: Build Hook DLL
         run: cargo build --release --target x86_64-pc-windows-msvc -p sluhk
 
+      # 注意：build.rs 会无条件读 TAURI_SIGNING_PRIVATE_KEY 给 SHA256SUMS 签名，
+      # 即使 --no-bundle 不签名 exe 也一样（缺失即 panic，见 run 46419487105）。
+      # 上游 release_no_signed.yml 同样从 Secrets 取 key；这里沿用同一做法。
+      # key 是专为本仓库生成的测试密钥，只签 SHA256SUMS，不影响 exe 本身。
       - name: Build exe (no bundle, no signing)
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: npx tauri build --ci --verbose --no-bundle --target x86_64-pc-windows-msvc
 
       - name: Upload exe artifact

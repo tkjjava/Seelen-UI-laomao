@@ -1,4 +1,5 @@
 import { FancyToolbarSide, HideMode, SeelenWegMode, SeelenWegSide } from "@seelen-ui/lib/types";
+import type { ResourceId } from "@seelen-ui/lib/types";
 import { Button, Modal, message } from "antd";
 import { useTranslation } from "react-i18next";
 
@@ -21,8 +22,8 @@ import {
 function setLaomaoThemeActive(active: boolean) {
   const current = settings.value.activeThemes;
   const next = active
-    ? current.includes(LAOMAO_THEME_ID) ? current : [...current, LAOMAO_THEME_ID]
-    : current.filter((id) => id !== LAOMAO_THEME_ID);
+    ? current.includes(LAOMAO_THEME_ID as ResourceId) ? current : [...current, LAOMAO_THEME_ID as ResourceId]
+    : current.filter((id) => id !== (LAOMAO_THEME_ID as ResourceId));
   settings.value = { ...settings.value, activeThemes: next };
 }
 
@@ -82,7 +83,7 @@ async function restoreLaomaoSuite() {
 export function Laomao() {
   const { t } = useTranslation();
 
-  const isApplied = settings.value.activeThemes.includes(LAOMAO_THEME_ID);
+  const isApplied = settings.value.activeThemes.includes(LAOMAO_THEME_ID as ResourceId);
   const wmEnabled = settings.value.byWidget["@seelen/window-manager"]?.enabled;
 
   const onApply = (minimal: boolean) => {
