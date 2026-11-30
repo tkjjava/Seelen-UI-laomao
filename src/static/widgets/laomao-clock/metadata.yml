@@ -1,0 +1,26 @@
+id: "@laomao/clock"
+icon: PiClockFill
+metadata:
+  displayName: !extend i18n/display_name.yml
+  description: !extend i18n/description.yml
+  tags:
+    - clock
+    - time
+    - date
+instances: Single
+loader: Internal
+preset: Desktop
+settings:
+  - type: switch
+    key: show-seconds
+    label: Show seconds
+    defaultValue: false
+  - type: select
+    key: hour-format
+    label: Time format
+    defaultValue: "24h"
+    options:
+      - value: "24h"
+        label: 24-hour
+      - value: "12h"
+        label: 12-hour

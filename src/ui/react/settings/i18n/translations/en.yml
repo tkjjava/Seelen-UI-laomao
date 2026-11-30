@@ -189,6 +189,7 @@ header:
     general: General
     home: Home
     iconpack: Icon Packs
+    laomao: Laomao Suite
     monitors: Monitors
     plugin: Plugins
     resources: Resources
@@ -207,6 +208,24 @@ inherit: Inherit
 inProgress: In Progress...
 insert: Insert
 join_us: Join us!
+laomao:
+  applied: Laomao suite applied. Settings saved.
+  apply: Apply Laomao Suite
+  apply_confirm: Apply the Laomao suite? Current toolbar, dock and widget settings will be replaced.
+  description: Apply Laomao's desktop beautification setup in one click.
+  external_only_note: The following can only be installed or set in their own apps, and are not built in.
+  manual_steps: Manual steps (Windows settings, not applied by this app)
+  minimal_mode: Minimal Mode
+  minimal_mode_description: System settings plus a transparent taskbar only. Almost no memory usage.
+  restore: Restore Defaults
+  restore_confirm: Remove the beautification and restore the default desktop?
+  restored: Defaults restored. Settings saved.
+  tiling_note: Tiling window manager is off by default in Seelen UI.
+  title: Laomao One-Click Suite
+  widgets_audio: Audio bar widget
+  widgets_clock: Clock widget
+  widgets_off: Disabled
+  widgets_on: Enabled — shows on the desktop
 loading: Loading...
 miscellaneous: Miscellaneous
 monitors_configurations:

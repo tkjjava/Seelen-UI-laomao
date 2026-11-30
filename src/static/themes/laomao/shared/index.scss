@@ -1,0 +1,10 @@
+/*
+ * Laomao theme shared tokens.
+ * Token-only overrides: no hardcoded colors, no hardcoded sizes.
+ * Cards and popovers use the large radius (16px) for a rounded look.
+ * Accent is intentionally untouched: it always follows the user's
+ * Windows accent color (see documentation/design-system.md).
+ */
+:root {
+  --radius-m: var(--radius-l);
+}

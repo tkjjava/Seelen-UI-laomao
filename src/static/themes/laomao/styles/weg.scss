@@ -1,0 +1,13 @@
+/* Laomao theme: translucent dock (tokens only, no hardcoded colors). */
+.taskbar {
+  background-color: oklch(from var(--slu-std-bg-color) l c h / 0.8);
+}
+
+.taskbar[data-has-margin="true"],
+.taskbar[data-size="min-content"] {
+  border-radius: var(--radius-l);
+
+  > .weg-items-container {
+    border-radius: var(--radius-l);
+  }
+}

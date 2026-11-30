@@ -1,0 +1,57 @@
+// Laomao audio bar — default theme styles.
+//
+// No background surface: a desktop widget draws directly on the wallpaper.
+// Legibility comes from the design-system exception for text drawn over
+// dynamic images (text-shadow). Bar heights are live data, so they are set
+// as inline styles in app.svelte; everything static lives here, token-only.
+
+.laomao-audio-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+  padding: var(--spacing-xs);
+}
+
+.laomao-audio-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-2xs);
+  height: 48px;
+}
+
+.laomao-audio-bar-segment {
+  flex: 1;
+  min-height: 3px;
+  border-radius: var(--radius-s);
+  background-color: var(--slu-std-ui-color);
+  transition: height 60ms linear;
+}
+
+.laomao-audio-track {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: var(--slu-std-fg-color);
+  text-shadow: 0 1px 6px hsl(var(--shadow-color) / 0.55);
+
+  .laomao-audio-track-title {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 320px;
+  }
+
+  .laomao-audio-track-author {
+    color: var(--slu-std-fg-secondary-color);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 320px;
+  }
+}
