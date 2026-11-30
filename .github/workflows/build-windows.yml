@@ -1,6 +1,6 @@
-# 老猫美化工具 v1 · Windows 构建（手动触发，只出 exe，不发版、不签名）
+# 老猫美化工具 v1 · Windows 构建（手动触发，出 NSIS 安装包，不发版、不签名）
 #
-# 用途：本机 Linux VM 编不出 Windows exe，本文件让 GitHub Actions 的
+# 用途：本机 Linux VM 编不出 Windows 安装包，本文件让 GitHub Actions 的
 # Windows runner 代劳。配方照抄上游 release.yml 的 build-binaries 一节
 #（windows-2025 + x86_64-pc-windows-msvc + ./.github/actions/setup），
 # 去掉了签名、发版、Microsoft Store 等需要密钥的步骤。
@@ -9,7 +9,7 @@
 #   1. 在 GitHub 上有你自己的 fork 仓库（不能往上游 eythaann/Seelen-UI 推）；
 #   2. 把本 fork（含本次老猫改动与本文件）推到你自己的 fork；
 #   3. 在你自己的 fork 里点 Actions → Build Windows (Laomao) → Run workflow。
-# 产物：Actions → Artifacts → laomao-windows-x64（含 Seelen UI 主 exe 与 dll，未签名，
+# 产物：Actions → Artifacts → laomao-windows-setup（NSIS 安装器 setup.exe，未签名，
 # 首次运行会弹 SmartScreen，属正常现象）。
 
 name: "Build Windows (Laomao)"
@@ -53,20 +53,22 @@ jobs:
         run: cargo build --release --target x86_64-pc-windows-msvc -p sluhk
 
       # 注意：build.rs 会无条件读 TAURI_SIGNING_PRIVATE_KEY 给 SHA256SUMS 签名，
-      # 即使 --no-bundle 不签名 exe 也一样（缺失即 panic，见 run 46419487105）。
+      # 即使不签名 exe 也一样（缺失即 panic，见 run 46419487105）。
       # 上游 release_no_signed.yml 同样从 Secrets 取 key；这里沿用同一做法。
-      # key 是专为本仓库生成的测试密钥，只签 SHA256SUMS，不影响 exe 本身。
-      - name: Build exe (no bundle, no signing)
+      # key 是专为本仓库生成的测试密钥，只签 SHA256SUMS，不影响安装包本身。
+      # 本步骤做完整打包（NSIS 安装器，tauri.conf.json targets 已是 nsis），
+      # 出一个双击安装的 setup.exe，而不是散 exe。
+      - name: Build installer (NSIS bundle)
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-        run: npx tauri build --ci --verbose --no-bundle --target x86_64-pc-windows-msvc
+        run: npx tauri build --ci --verbose --target x86_64-pc-windows-msvc
 
-      - name: Upload exe artifact
+      - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
-          name: laomao-windows-x64
+          name: laomao-windows-setup
           path: |
-            target/x86_64-pc-windows-msvc/release/*.exe
-            target/x86_64-pc-windows-msvc/release/*.dll
+            target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
+            target/x86_64-pc-windows-msvc/release/bundle/nsis/*.sig
           retention-days: 30
