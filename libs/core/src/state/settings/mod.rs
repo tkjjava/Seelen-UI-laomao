@@ -62,7 +62,10 @@ pub struct FancyToolbarSettings {
 impl Default for FancyToolbarSettings {
     fn default() -> Self {
         Self {
-            enabled: true,
+            // Laomao fork: toolbar stays off until the user clicks
+            // "一键应用" in the Laomao suite page. Upstream default is
+            // true, which takes over the desktop on first install.
+            enabled: false,
             shortcuts: None,
             item_size: 16,
             padding: 8,
@@ -212,7 +215,10 @@ pub struct SeelenWegSettings {
 impl Default for SeelenWegSettings {
     fn default() -> Self {
         Self {
-            enabled: true,
+            // Laomao fork: dock stays off until the user clicks
+            // "一键应用" in the Laomao suite page. Upstream default is
+            // true, which takes over the desktop on first install.
+            enabled: false,
             shortcuts: None,
             mode: SeelenWegMode::MinContent,
             hide_mode: HideMode::OnOverlap,
