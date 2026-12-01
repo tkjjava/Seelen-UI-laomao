@@ -54,9 +54,15 @@ function persistStats(): void {
 export type PomodoroPhase = "focus" | "break";
 
 let phase = $state<PomodoroPhase>("focus");
-let remainingSeconds = $state(25 * 60);
+// First open must show the configured focus length, not a hard-coded 25:00.
+function configuredFocusSeconds(): number {
+  const cfg = settings.value.getCurrentWidgetConfig() as unknown as Record<string, unknown>;
+  const n = typeof cfg["focus-minutes"] === "number" ? cfg["focus-minutes"] : 25;
+  return (n >= 5 && n <= 120 ? n : 25) * 60;
+}
+let remainingSeconds = $state(configuredFocusSeconds());
 // Length of the current phase as it started, for the progress bar only.
-let phaseTotalSeconds = $state(25 * 60);
+let phaseTotalSeconds = $state(remainingSeconds);
 let running = $state(false);
 let timer: ReturnType<typeof setInterval> | undefined;
 
