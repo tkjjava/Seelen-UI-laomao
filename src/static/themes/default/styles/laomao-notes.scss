@@ -1,0 +1,32 @@
+// Laomao notes — default theme styles.
+//
+// A note needs a readable surface, so unlike the other Laomao widgets it
+// uses a standard card surface instead of drawing directly on the wallpaper.
+
+.laomao-notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+  padding: var(--spacing-xs);
+  background: var(--slu-std-bg-color);
+  border-radius: var(--radius-l);
+  color: var(--slu-std-fg-color);
+  min-height: 8rem;
+  min-width: 12rem;
+
+  .laomao-notes-title {
+    color: var(--slu-std-fg-secondary-color);
+    font-weight: 600;
+  }
+
+  textarea {
+    background: none;
+    border: none;
+    color: var(--slu-std-fg-color);
+    flex: 1;
+    font: inherit;
+    min-height: 6rem;
+    outline: none;
+    resize: none;
+  }
+}

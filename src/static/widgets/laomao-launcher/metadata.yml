@@ -1,0 +1,17 @@
+id: "@laomao/launcher"
+icon: PiSquaresFourFill
+metadata:
+  displayName: !extend i18n/display_name.yml
+  description: !extend i18n/description.yml
+  tags:
+    - launcher
+    - apps
+    - start
+instances: Single
+loader: Internal
+preset: Desktop
+settings:
+  - type: switch
+    key: show-search
+    label: Show search box
+    defaultValue: true

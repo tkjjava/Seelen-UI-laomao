@@ -1,0 +1,61 @@
+// Laomao to-do — default theme styles.
+//
+// No background surface: a desktop widget draws directly on the wallpaper.
+// Legibility comes from the design-system exception for text drawn over
+// dynamic images (text-shadow).
+
+.laomao-todo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+  padding: var(--spacing-xs);
+  color: var(--slu-std-fg-color);
+  text-shadow: 0 1px 6px hsl(var(--shadow-color) / 0.55);
+
+  .laomao-todo-add {
+    display: flex;
+    gap: var(--spacing-2xs);
+  }
+
+  .laomao-todo-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2xs);
+  }
+
+  .laomao-todo-item--done {
+    .laomao-todo-title {
+      color: var(--slu-std-fg-secondary-color);
+      text-decoration: line-through;
+    }
+  }
+
+  .laomao-todo-title {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .laomao-todo-remove {
+    background: none;
+    border: none;
+    color: var(--slu-std-fg-secondary-color);
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1;
+    padding: 0 var(--spacing-2xs);
+  }
+
+  .laomao-todo-empty {
+    color: var(--slu-std-fg-secondary-color);
+  }
+
+  .laomao-todo-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-2xs);
+    color: var(--slu-std-fg-secondary-color);
+  }
+}

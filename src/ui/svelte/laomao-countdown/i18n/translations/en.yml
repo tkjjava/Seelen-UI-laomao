@@ -1,0 +1,8 @@
+countdown_label: Countdown
+countdown_days_left: "{{count}} days left"
+countdown_today: Today
+countdown_days_ago: "{{count}} days ago"
+countdown_edit_title: Title
+countdown_edit_date: Date
+countdown_save: Save
+countdown_default_title: Countdown

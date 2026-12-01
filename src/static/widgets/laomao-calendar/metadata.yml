@@ -1,0 +1,22 @@
+id: "@laomao/calendar"
+icon: PiCalendarDotsFill
+metadata:
+  displayName: !extend i18n/display_name.yml
+  description: !extend i18n/description.yml
+  tags:
+    - calendar
+    - date
+    - almanac
+instances: Multiple
+loader: Internal
+preset: Desktop
+settings:
+  - type: select
+    key: calendar-style
+    label: Style
+    defaultValue: "default"
+    options:
+      - value: "default"
+        label: Default
+      - value: "chinese-almanac"
+        label: Chinese almanac

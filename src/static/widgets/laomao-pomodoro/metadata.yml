@@ -1,0 +1,25 @@
+id: "@laomao/pomodoro"
+icon: PiTimerFill
+metadata:
+  displayName: !extend i18n/display_name.yml
+  description: !extend i18n/description.yml
+  tags:
+    - pomodoro
+    - focus
+    - timer
+instances: Single
+loader: Internal
+preset: Desktop
+settings:
+  - type: number
+    key: focus-minutes
+    label: Focus minutes
+    min: 5
+    max: 120
+    defaultValue: 25
+  - type: number
+    key: break-minutes
+    label: Break minutes
+    min: 1
+    max: 60
+    defaultValue: 5

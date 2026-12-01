@@ -1,0 +1,17 @@
+id: "@laomao/todo"
+icon: PiListChecksFill
+metadata:
+  displayName: !extend i18n/display_name.yml
+  description: !extend i18n/description.yml
+  tags:
+    - todo
+    - tasks
+    - list
+instances: Multiple
+loader: Internal
+preset: Desktop
+settings:
+  - type: switch
+    key: show-completed
+    label: Show completed tasks
+    defaultValue: true

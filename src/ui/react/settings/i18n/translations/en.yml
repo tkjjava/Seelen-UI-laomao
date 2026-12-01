@@ -223,7 +223,13 @@ laomao:
   tiling_note: Tiling window manager is off by default in Seelen UI.
   title: Laomao One-Click Suite
   widgets_audio: Audio bar widget
+  widgets_calendar: Calendar widget
   widgets_clock: Clock widget
+  widgets_countdown: Countdown widget
+  widgets_launcher: Launcher widget
+  widgets_notes: Notes widget
+  widgets_pomodoro: Pomodoro widget
+  widgets_todo: To-do widget
   widgets_off: Disabled
   widgets_on: Enabled — shows on the desktop
 loading: Loading...

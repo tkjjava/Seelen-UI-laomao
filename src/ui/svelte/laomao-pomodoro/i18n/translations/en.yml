@@ -1,0 +1,7 @@
+pomodoro_label: Pomodoro
+pomodoro_focus: Focus
+pomodoro_break: Break
+pomodoro_start: Start
+pomodoro_pause: Pause
+pomodoro_reset: Reset
+pomodoro_done_today: "{{count}} finished today"

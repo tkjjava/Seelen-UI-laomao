@@ -12,11 +12,17 @@ import { DEFAULT_SETTINGS, saveSettings, settings } from "../../state/mod.ts";
 
 import {
   LAOMAO_AUDIO_BAR_ID,
+  LAOMAO_CALENDAR_ID,
   LAOMAO_CLOCK_ID,
+  LAOMAO_COUNTDOWN_ID,
   LAOMAO_EXTERNAL_ONLY,
+  LAOMAO_LAUNCHER_ID,
   LAOMAO_MINIMAL_STEPS,
+  LAOMAO_NOTES_ID,
+  LAOMAO_POMODORO_ID,
   LAOMAO_RESTORE_STEPS,
   LAOMAO_THEME_ID,
+  LAOMAO_TODO_ID,
 } from "./preset.ts";
 
 function setLaomaoThemeActive(active: boolean) {
@@ -53,6 +59,14 @@ async function applyLaomaoSuite(minimal: boolean) {
   // widget settings (non-@seelen ids are disabled by default upstream).
   patchWidgetConfig(LAOMAO_AUDIO_BAR_ID, { enabled: !minimal });
   patchWidgetConfig(LAOMAO_CLOCK_ID, { enabled: !minimal });
+  // v2 widgets: countdown and to-do join the default suite; the rest are
+  // opt-in from the widget list and stay off on first apply.
+  patchWidgetConfig(LAOMAO_COUNTDOWN_ID, { enabled: !minimal });
+  patchWidgetConfig(LAOMAO_TODO_ID, { enabled: !minimal });
+  patchWidgetConfig(LAOMAO_POMODORO_ID, { enabled: false });
+  patchWidgetConfig(LAOMAO_CALENDAR_ID, { enabled: false });
+  patchWidgetConfig(LAOMAO_NOTES_ID, { enabled: false });
+  patchWidgetConfig(LAOMAO_LAUNCHER_ID, { enabled: false });
   setLaomaoThemeActive(!minimal);
   await saveSettings();
 }
@@ -76,6 +90,12 @@ async function restoreLaomaoSuite() {
   patchWmConfig({ enabled: wmDefaults.enabled });
   patchWidgetConfig(LAOMAO_AUDIO_BAR_ID, { enabled: false });
   patchWidgetConfig(LAOMAO_CLOCK_ID, { enabled: false });
+  patchWidgetConfig(LAOMAO_COUNTDOWN_ID, { enabled: false });
+  patchWidgetConfig(LAOMAO_TODO_ID, { enabled: false });
+  patchWidgetConfig(LAOMAO_POMODORO_ID, { enabled: false });
+  patchWidgetConfig(LAOMAO_CALENDAR_ID, { enabled: false });
+  patchWidgetConfig(LAOMAO_NOTES_ID, { enabled: false });
+  patchWidgetConfig(LAOMAO_LAUNCHER_ID, { enabled: false });
   setLaomaoThemeActive(false);
   await saveSettings();
 }
@@ -163,6 +183,54 @@ export function Laomao() {
           label={t("laomao.widgets_clock")}
           description={
             (getWidgetConfig(LAOMAO_CLOCK_ID)?.enabled ?? false)
+              ? t("laomao.widgets_on")
+              : t("laomao.widgets_off")
+          }
+        />
+        <SettingsOption
+          label={t("laomao.widgets_countdown")}
+          description={
+            (getWidgetConfig(LAOMAO_COUNTDOWN_ID)?.enabled ?? false)
+              ? t("laomao.widgets_on")
+              : t("laomao.widgets_off")
+          }
+        />
+        <SettingsOption
+          label={t("laomao.widgets_todo")}
+          description={
+            (getWidgetConfig(LAOMAO_TODO_ID)?.enabled ?? false)
+              ? t("laomao.widgets_on")
+              : t("laomao.widgets_off")
+          }
+        />
+        <SettingsOption
+          label={t("laomao.widgets_pomodoro")}
+          description={
+            (getWidgetConfig(LAOMAO_POMODORO_ID)?.enabled ?? false)
+              ? t("laomao.widgets_on")
+              : t("laomao.widgets_off")
+          }
+        />
+        <SettingsOption
+          label={t("laomao.widgets_calendar")}
+          description={
+            (getWidgetConfig(LAOMAO_CALENDAR_ID)?.enabled ?? false)
+              ? t("laomao.widgets_on")
+              : t("laomao.widgets_off")
+          }
+        />
+        <SettingsOption
+          label={t("laomao.widgets_notes")}
+          description={
+            (getWidgetConfig(LAOMAO_NOTES_ID)?.enabled ?? false)
+              ? t("laomao.widgets_on")
+              : t("laomao.widgets_off")
+          }
+        />
+        <SettingsOption
+          label={t("laomao.widgets_launcher")}
+          description={
+            (getWidgetConfig(LAOMAO_LAUNCHER_ID)?.enabled ?? false)
               ? t("laomao.widgets_on")
               : t("laomao.widgets_off")
           }

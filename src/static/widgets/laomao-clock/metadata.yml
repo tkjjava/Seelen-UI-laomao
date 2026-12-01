@@ -24,3 +24,20 @@ settings:
         label: 24-hour
       - value: "12h"
         label: 12-hour
+  - type: select
+    key: clock-style
+    label: Clock style
+    defaultValue: "digital"
+    options:
+      - value: "simple"
+        label: Simple
+      - value: "progress"
+        label: Progress
+      - value: "digital"
+        label: Digital
+      - value: "date"
+        label: Date
+      - value: "flip"
+        label: Flip
+      - value: "pixel"
+        label: Pixel

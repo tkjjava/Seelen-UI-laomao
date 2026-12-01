@@ -33,6 +33,12 @@ styles:
   "@seelen/weg-preview": !include styles/weg-preview.scss
   "@laomao/audio-bar": !include styles/laomao-audio-bar.scss
   "@laomao/clock": !include styles/laomao-clock.scss
+  "@laomao/countdown": !include styles/laomao-countdown.scss
+  "@laomao/todo": !include styles/laomao-todo.scss
+  "@laomao/pomodoro": !include styles/laomao-pomodoro.scss
+  "@laomao/calendar": !include styles/laomao-calendar.scss
+  "@laomao/notes": !include styles/laomao-notes.scss
+  "@laomao/launcher": !include styles/laomao-launcher.scss
 
 # shared styles across all widgets
 sharedStyles: !include ./shared/index.scss

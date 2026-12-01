@@ -1,0 +1,34 @@
+// Laomao pomodoro — default theme styles.
+//
+// No background surface: a desktop widget draws directly on the wallpaper.
+// Legibility comes from the design-system exception for text drawn over
+// dynamic images (text-shadow).
+
+.laomao-pomodoro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-2xs);
+  padding: var(--spacing-xs);
+  color: var(--slu-std-fg-color);
+  text-shadow: 0 1px 6px hsl(var(--shadow-color) / 0.55);
+
+  .laomao-pomodoro-phase {
+    color: var(--slu-std-fg-secondary-color);
+  }
+
+  .laomao-pomodoro-clock {
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .laomao-pomodoro-actions {
+    display: flex;
+    gap: var(--spacing-2xs);
+  }
+
+  .laomao-pomodoro-stats {
+    color: var(--slu-std-fg-secondary-color);
+  }
+}

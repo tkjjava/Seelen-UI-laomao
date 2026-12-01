@@ -1,0 +1,6 @@
+todo_label: To-do
+todo_add_placeholder: Add a task
+todo_add: Add
+todo_clear_done: Clear done
+todo_empty: Nothing here yet
+todo_done_count: "{{done}} of {{total}} done"

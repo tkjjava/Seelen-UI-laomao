@@ -1,0 +1,26 @@
+id: "@laomao/countdown"
+icon: PiHourglassFill
+metadata:
+  displayName: !extend i18n/display_name.yml
+  description: !extend i18n/description.yml
+  tags:
+    - countdown
+    - date
+    - reminder
+instances: Multiple
+loader: Internal
+preset: Desktop
+settings:
+  - type: select
+    key: countdown-style
+    label: Style
+    defaultValue: "standard"
+    options:
+      - value: "standard"
+        label: Standard
+      - value: "violet"
+        label: Violet
+  - type: switch
+    key: countdown-reminder
+    label: Highlight when the date is within 7 days
+    defaultValue: true

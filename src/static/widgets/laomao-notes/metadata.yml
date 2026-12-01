@@ -1,0 +1,17 @@
+id: "@laomao/notes"
+icon: PiNotepadFill
+metadata:
+  displayName: !extend i18n/display_name.yml
+  description: !extend i18n/description.yml
+  tags:
+    - notes
+    - sticky
+    - text
+instances: Multiple
+loader: Internal
+preset: Desktop
+settings:
+  - type: switch
+    key: show-title
+    label: Show title bar
+    defaultValue: true

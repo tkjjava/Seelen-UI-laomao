@@ -27,6 +27,14 @@ class State {
     const cfg = settings.value.getCurrentWidgetConfig() as unknown as Record<string, unknown>;
     return cfg["hour-format"] === "12h" ? "12h" : "24h";
   }
+
+  get style(): "simple" | "progress" | "digital" | "date" | "flip" | "pixel" {
+    const cfg = settings.value.getCurrentWidgetConfig() as unknown as Record<string, unknown>;
+    const raw = cfg["clock-style"];
+    return raw === "simple" || raw === "progress" || raw === "date" || raw === "flip" || raw === "pixel"
+      ? raw
+      : "digital";
+  }
 }
 
 export const globalState = new State();

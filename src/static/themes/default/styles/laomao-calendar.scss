@@ -1,0 +1,73 @@
+// Laomao calendar — default theme styles.
+//
+// No background surface: a desktop widget draws directly on the wallpaper.
+// Legibility comes from the design-system exception for text drawn over
+// dynamic images (text-shadow).
+
+.laomao-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+  padding: var(--spacing-xs);
+  color: var(--slu-std-fg-color);
+  text-shadow: 0 1px 6px hsl(var(--shadow-color) / 0.55);
+
+  .laomao-calendar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-2xs);
+  }
+
+  .laomao-calendar-title {
+    background: none;
+    border: none;
+    color: var(--slu-std-fg-color);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0;
+    text-shadow: 0 1px 6px hsl(var(--shadow-color) / 0.55);
+  }
+
+  .laomao-calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    color: var(--slu-std-fg-secondary-color);
+    text-align: center;
+  }
+
+  .laomao-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+  }
+
+  .laomao-calendar-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 2rem;
+    padding: 2px 0;
+  }
+
+  .laomao-calendar-cell--outside {
+    color: var(--slu-std-fg-secondary-color);
+  }
+
+  .laomao-calendar-cell--today {
+    .laomao-calendar-day {
+      background: var(--slu-std-ui-color);
+      border-radius: 50%;
+      color: var(--slu-std-ui-fg-color);
+      min-width: 1.5rem;
+      text-align: center;
+      text-shadow: none;
+    }
+  }
+
+  .laomao-calendar-lunar {
+    color: var(--slu-std-fg-secondary-color);
+    font-size: 0.7rem;
+  }
+}
