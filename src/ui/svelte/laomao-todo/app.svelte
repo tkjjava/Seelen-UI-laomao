@@ -29,6 +29,7 @@
   <div class="laomao-todo-add">
     <input
       type="text"
+      data-skin="default"
       bind:value={newTitle}
       placeholder={$t("todo_add_placeholder")}
       maxlength="200"
@@ -43,6 +44,7 @@
       <div class="laomao-todo-item" class:laomao-todo-item--done={item.done}>
         <input
           type="checkbox"
+          data-skin="default"
           checked={item.done}
           onchange={() => globalState.toggle(item.id)}
           aria-label={item.title}
@@ -52,7 +54,7 @@
           type="button"
           class="laomao-todo-remove"
           onclick={() => globalState.remove(item.id)}
-          aria-label="×"
+          aria-label={$t("todo_remove")}
         >
           ×
         </button>

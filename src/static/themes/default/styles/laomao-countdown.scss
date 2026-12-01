@@ -43,6 +43,22 @@
     gap: var(--spacing-2xs);
     color: var(--slu-std-fg-color);
   }
+
+  // type="date" is not covered by the shared input skins, so it gets the
+  // same tokens here to match the text input above it.
+  .laomao-countdown-edit input[type="date"] {
+    width: 100%;
+    padding: 0.25em 0.5em;
+    background-color: var(--slu-std-bg-light-color);
+    border: 1px solid var(--slu-std-bg-dark-color);
+    border-radius: var(--radius-s);
+    color: var(--slu-std-fg-color);
+    font-size: inherit;
+
+    &:hover:enabled {
+      border-color: var(--slu-std-ui-hover-color);
+    }
+  }
 }
 
 // Violet variant (Lume countdownStyle): purple number, standard layout.

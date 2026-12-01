@@ -52,18 +52,26 @@
   {#if editing}
     <label class="laomao-countdown-edit">
       <span>{$t("countdown_edit_title")}</span>
-      <input type="text" bind:value={editTitle} maxlength="200" />
+      <input type="text" data-skin="default" bind:value={editTitle} maxlength="200" />
     </label>
     <label class="laomao-countdown-edit">
       <span>{$t("countdown_edit_date")}</span>
-      <input type="date" bind:value={editDate} />
+      <input type="date" data-skin="default" bind:value={editDate} />
     </label>
     <button type="button" data-skin="button" onclick={save}>{$t("countdown_save")}</button>
   {:else}
     <!-- svelte-ignore a11y_click_events_have_key_events -->
     <!-- svelte-ignore a11y_no_static_element_interactions -->
-    <div class="laomao-countdown-view" onclick={openEditor}>
-      <div class="laomao-countdown-number">{daysLeft > 0 ? daysLeft : 0}</div>
+    <div
+      class="laomao-countdown-view"
+      role="button"
+      tabindex="0"
+      onclick={openEditor}
+      onkeydown={(event) => {
+        if (event.key === "Enter" || event.key === " ") openEditor();
+      }}
+    >
+      <div class="laomao-countdown-number">{Math.abs(daysLeft)}</div>
       <div class="laomao-countdown-title">{globalState.title}</div>
       <div class="laomao-countdown-label">{label()}</div>
     </div>

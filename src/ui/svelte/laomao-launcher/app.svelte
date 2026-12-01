@@ -13,6 +13,7 @@
     <input
       type="text"
       class="laomao-launcher-search"
+      data-skin="default"
       value={globalState.query}
       placeholder={$t("launcher_search_placeholder")}
       oninput={(event) => globalState.setQuery(event.currentTarget.value)}
