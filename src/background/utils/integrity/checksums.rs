@@ -13,7 +13,7 @@ use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
 /// the matching private key lives in this repo's Secrets, not upstream's).
 /// The build signs SHA256SUMS with that private key, so the check passes
 /// for our own builds while still catching any tampered bundle.
-const MINISIGN_PUBLIC_KEY: &str = "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDAxNDQ3NTgwQjYyRTA5M0IKUldRN0NTNjJnSFZFQVp1cU4vYzEvTU9ZREpJaXYvZHdDaU9xZnNITFhWTE5NemkrQ2JBS250N0MK";
+const MINISIGN_PUBLIC_KEY: &str = "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDEwM0M5MzkxNzQwNUVEMDEKUldRQjdRVjBrWk04RUFmbkZaYzdPWGdEanVTZm5vd3l0SEJPUHNuaTdWVWpTYituRnMrcStzLzQK";
 
 pub async fn ensure_bundle_files_integrity(app: &tauri::AppHandle) -> Result<()> {
     log::trace!("Validating bundle files integrity");
