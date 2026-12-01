@@ -85,8 +85,8 @@ class State {
 
   /** Days from today (local midnight) to the target date. Negative = past. */
   get daysLeft(): number {
-    const [y, m, d] = stored.date.split("-").map(Number);
-    const target = new Date(y, (m || 1) - 1, d || 1);
+    const parts = stored.date.split("-").map(Number);
+    const target = new Date(parts[0] ?? 2000, (parts[1] || 1) - 1, parts[2] || 1);
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     return Math.round((target.getTime() - today.getTime()) / 86400000);
