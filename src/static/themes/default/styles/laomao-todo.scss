@@ -1,61 +1,108 @@
 // Laomao to-do — default theme styles.
 //
-// No background surface: a desktop widget draws directly on the wallpaper.
-// Legibility comes from the design-system exception for text drawn over
-// dynamic images (text-shadow).
+// Shared look of every Laomao desktop widget: one opaque card on the
+// wallpaper (base surface, --radius-m, --shadow-m, --spacing-m padding).
+
+body:has(> #root > .laomao-todo) {
+  background-color: transparent;
+}
 
 .laomao-todo {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-2xs);
-  padding: var(--spacing-xs);
+  gap: var(--spacing-xs);
+  width: 18rem;
+  margin: 10px; // room for the card shadow inside the widget window
+  padding: var(--spacing-m);
+  background-color: var(--slu-std-bg-color);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-m);
   color: var(--slu-std-fg-color);
-  text-shadow: 0 1px 6px hsl(var(--shadow-color) / 0.55);
 
   .laomao-todo-add {
     display: flex;
     gap: var(--spacing-2xs);
+
+    input {
+      flex: 1;
+      min-width: 0;
+      color: var(--slu-std-fg-color);
+    }
+  }
+
+  // Long boards scroll instead of growing the widget off-screen.
+  .laomao-todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xs);
+    max-height: 18rem;
+    overflow-y: auto;
   }
 
   .laomao-todo-item {
     display: flex;
-    align-items: center;
-    gap: var(--spacing-2xs);
+    align-items: baseline;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-2xs) var(--spacing-xs);
+    border-radius: var(--radius-s);
+
+    &:hover {
+      background-color: var(--slu-std-ui-hover-overlay);
+    }
+
+    input[type="checkbox"] {
+      flex-shrink: 0;
+    }
+  }
+
+  // Long titles wrap to two lines, then ellipsis; full text on hover (title attr).
+  .laomao-todo-title {
+    flex: 1;
+    min-width: 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
   }
 
   .laomao-todo-item--done {
     .laomao-todo-title {
-      color: var(--slu-std-fg-secondary-color);
+      color: var(--slu-std-fg-muted-color);
       text-decoration: line-through;
     }
   }
 
-  .laomao-todo-title {
-    flex: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
   .laomao-todo-remove {
-    background: none;
-    border: none;
-    color: var(--slu-std-fg-secondary-color);
-    cursor: pointer;
-    font-size: 1.1rem;
-    line-height: 1;
+    flex-shrink: 0;
     padding: 0 var(--spacing-2xs);
+    color: var(--slu-std-fg-muted-color);
+    font-size: 1.1rem;
+    line-height: 1.2;
+
+    &:hover:enabled {
+      color: var(--slu-std-fg-color);
+    }
   }
 
   .laomao-todo-empty {
-    color: var(--slu-std-fg-secondary-color);
+    padding: var(--spacing-m) var(--spacing-xs);
+    color: var(--slu-std-fg-muted-color);
+    font-size: 0.8rem;
+    text-align: center;
   }
 
   .laomao-todo-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--spacing-2xs);
-    color: var(--slu-std-fg-secondary-color);
+    gap: var(--spacing-xs);
+    color: var(--slu-std-fg-muted-color);
+    font-size: 0.8rem;
+
+    button {
+      color: var(--slu-std-fg-secondary-color);
+    }
   }
 }

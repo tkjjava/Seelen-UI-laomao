@@ -1,16 +1,22 @@
 // Laomao calendar — default theme styles.
 //
-// No background surface: a desktop widget draws directly on the wallpaper.
-// Legibility comes from the design-system exception for text drawn over
-// dynamic images (text-shadow).
+// Shared look of every Laomao desktop widget: one opaque card on the
+// wallpaper (base surface, --radius-m, --shadow-m, --spacing-m padding).
+
+body:has(> #root > .laomao-calendar) {
+  background-color: transparent;
+}
 
 .laomao-calendar {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-2xs);
-  padding: var(--spacing-xs);
+  gap: var(--spacing-xs);
+  margin: 10px; // room for the card shadow inside the widget window
+  padding: var(--spacing-m);
+  background-color: var(--slu-std-bg-color);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-m);
   color: var(--slu-std-fg-color);
-  text-shadow: 0 1px 6px hsl(var(--shadow-color) / 0.55);
 
   .laomao-calendar-head {
     display: flex;
@@ -19,55 +25,86 @@
     gap: var(--spacing-2xs);
   }
 
+  .laomao-calendar-nav {
+    min-width: 2rem;
+    color: var(--slu-std-fg-secondary-color);
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
   .laomao-calendar-title {
-    background: none;
-    border: none;
     color: var(--slu-std-fg-color);
-    cursor: pointer;
-    font-size: 1rem;
     font-weight: 600;
-    padding: 0;
-    text-shadow: 0 1px 6px hsl(var(--shadow-color) / 0.55);
+
+    // Viewing another month: the title is the way back to today.
+    &[data-current-month="false"] {
+      color: var(--slu-std-ui-color);
+    }
   }
 
   .laomao-calendar-weekdays {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     color: var(--slu-std-fg-secondary-color);
+    font-size: 0.8rem;
+    font-weight: 600;
     text-align: center;
+  }
+
+  .laomao-calendar-weekday--weekend {
+    color: var(--slu-std-fg-muted-color);
   }
 
   .laomao-calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 2px;
+    gap: var(--spacing-2xs);
   }
 
   .laomao-calendar-cell {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 0;
     min-width: 2rem;
-    padding: 2px 0;
+  }
+
+  // A fixed square keeps "today" a true circle at any font size.
+  .laomao-calendar-day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    font-variant-numeric: tabular-nums;
   }
 
   .laomao-calendar-cell--outside {
-    color: var(--slu-std-fg-secondary-color);
+    color: var(--slu-std-fg-disabled-color);
+
+    .laomao-calendar-lunar {
+      color: var(--slu-std-fg-disabled-color);
+    }
   }
 
+  // Today: the single highlighted item (accent fill + text on accent).
   .laomao-calendar-cell--today {
     .laomao-calendar-day {
-      background: var(--slu-std-ui-color);
-      border-radius: 50%;
+      background-color: var(--slu-std-ui-color);
       color: var(--slu-std-ui-fg-color);
-      min-width: 1.5rem;
-      text-align: center;
-      text-shadow: none;
+      font-weight: 700;
+    }
+
+    .laomao-calendar-lunar {
+      color: var(--slu-std-ui-color);
+      font-weight: 600;
     }
   }
 
   .laomao-calendar-lunar {
-    color: var(--slu-std-fg-secondary-color);
-    font-size: 0.7rem;
+    color: var(--slu-std-fg-muted-color);
+    font-size: 0.65rem;
+    line-height: 1.2;
   }
 }

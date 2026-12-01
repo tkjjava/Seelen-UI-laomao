@@ -1,47 +1,75 @@
 // Laomao countdown — default theme styles.
 //
-// No background surface: a desktop widget draws directly on the wallpaper.
-// Legibility comes from the design-system exception for text drawn over
-// dynamic images (text-shadow).
+// Shared look of every Laomao desktop widget: one opaque card on the
+// wallpaper (base surface, --radius-m, --shadow-m, --spacing-m padding).
+// The card is what keeps text legible on any wallpaper in both schemes;
+// no text-shadow is needed on top of it.
+
+body:has(> #root > .laomao-countdown) {
+  background-color: transparent;
+}
 
 .laomao-countdown {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--spacing-2xs);
-  padding: var(--spacing-xs);
+  align-items: stretch;
+  gap: var(--spacing-xs);
+  min-width: 10rem;
+  margin: 10px; // room for the card shadow inside the widget window
+  padding: var(--spacing-m);
+  background-color: var(--slu-std-bg-color);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-m);
+  color: var(--slu-std-fg-color);
 
   .laomao-countdown-view {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--spacing-2xs);
+    padding: var(--spacing-2xs);
+    border-radius: var(--radius-s);
     cursor: pointer;
+
+    &:hover {
+      background-color: var(--slu-std-ui-hover-overlay);
+    }
+
+    &:active {
+      background-color: var(--slu-std-ui-pressed-overlay);
+      transform: translateY(1px);
+    }
+  }
+
+  // Hierarchy: title (what) → number (how many) → caption (unit/state).
+  .laomao-countdown-title {
+    max-width: 14rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--slu-std-fg-secondary-color);
+    font-weight: 600;
   }
 
   .laomao-countdown-number {
     font-size: 3rem;
-    font-weight: 600;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
     line-height: 1;
     color: var(--slu-std-fg-color);
-    text-shadow: 0 1px 6px hsl(var(--shadow-color) / 0.55);
-  }
-
-  .laomao-countdown-title {
-    color: var(--slu-std-fg-color);
-    text-shadow: 0 1px 6px hsl(var(--shadow-color) / 0.55);
   }
 
   .laomao-countdown-label {
-    color: var(--slu-std-fg-secondary-color);
-    text-shadow: 0 1px 6px hsl(var(--shadow-color) / 0.55);
+    color: var(--slu-std-fg-muted-color);
+    font-size: 0.8rem;
   }
 
   .laomao-countdown-edit {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-2xs);
-    color: var(--slu-std-fg-color);
+    color: var(--slu-std-fg-secondary-color);
+    font-size: 0.8rem;
   }
 
   // type="date" is not covered by the shared input skins, so it gets the
@@ -53,24 +81,41 @@
     border: 1px solid var(--slu-std-bg-dark-color);
     border-radius: var(--radius-s);
     color: var(--slu-std-fg-color);
-    font-size: inherit;
+    font-size: 1rem;
 
     &:hover:enabled {
       border-color: var(--slu-std-ui-hover-color);
     }
   }
-}
 
-// Violet variant (Lume countdownStyle): purple number, standard layout.
-.laomao-countdown--violet {
-  .laomao-countdown-number {
-    color: var(--color-purple-500);
+  .laomao-countdown-edit input[type="text"] {
+    color: var(--slu-std-fg-color);
+    font-size: 1rem;
+  }
+
+  .laomao-countdown-save {
+    align-self: flex-end;
   }
 }
 
-// Reminder: date within 7 days — warning hue on the label.
+// Violet variant (user-selected style option): purple number, standard layout.
+.laomao-countdown--violet {
+  .laomao-countdown-number {
+    color: var(--color-purple-700);
+  }
+}
+
+// Reminder: date within 7 days — warning hue on the caption (status meaning).
 .laomao-countdown--soon {
   .laomao-countdown-label {
-    color: var(--color-yellow-500);
+    color: var(--color-yellow-700);
+    font-weight: 600;
+  }
+}
+
+// Already passed: the number steps back so it no longer reads as "active".
+.laomao-countdown--past {
+  .laomao-countdown-number {
+    color: var(--slu-std-fg-muted-color);
   }
 }

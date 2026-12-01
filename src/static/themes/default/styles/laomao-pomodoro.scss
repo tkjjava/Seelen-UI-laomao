@@ -1,34 +1,73 @@
 // Laomao pomodoro — default theme styles.
 //
-// No background surface: a desktop widget draws directly on the wallpaper.
-// Legibility comes from the design-system exception for text drawn over
-// dynamic images (text-shadow).
+// Shared look of every Laomao desktop widget: one opaque card on the
+// wallpaper (base surface, --radius-m, --shadow-m, --spacing-m padding).
+
+body:has(> #root > .laomao-pomodoro) {
+  background-color: transparent;
+}
 
 .laomao-pomodoro {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--spacing-2xs);
-  padding: var(--spacing-xs);
+  align-items: stretch;
+  gap: var(--spacing-xs);
+  min-width: 12rem;
+  margin: 10px; // room for the card shadow inside the widget window
+  padding: var(--spacing-m);
+  background-color: var(--slu-std-bg-color);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-m);
   color: var(--slu-std-fg-color);
-  text-shadow: 0 1px 6px hsl(var(--shadow-color) / 0.55);
 
   .laomao-pomodoro-phase {
     color: var(--slu-std-fg-secondary-color);
+    font-weight: 600;
   }
 
+  // Fixed-width digits: the card no longer resizes every second.
   .laomao-pomodoro-clock {
     font-size: 3rem;
-    font-weight: 600;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
     line-height: 1;
+  }
+
+  .laomao-pomodoro-progress {
+    height: 6px;
+    overflow: hidden;
+    background-color: var(--slu-std-bg-dark-color);
+    border-radius: var(--radius-full);
+  }
+
+  .laomao-pomodoro-progress-fill {
+    width: calc(var(--progress, 0) * 100%);
+    height: 100%;
+    background-color: var(--slu-std-ui-color);
+    border-radius: var(--radius-full);
+  }
+
+  // Break: the bar steps back to a neutral fill so focus stays the accented phase.
+  &[data-phase="break"] .laomao-pomodoro-progress-fill {
+    background-color: var(--slu-std-fg-muted-color);
+  }
+
+  // Paused mid-phase: the clock dims so "not running" is visible at a glance.
+  &[data-running="false"] .laomao-pomodoro-clock {
+    color: var(--slu-std-fg-secondary-color);
   }
 
   .laomao-pomodoro-actions {
     display: flex;
-    gap: var(--spacing-2xs);
+    gap: var(--spacing-xs);
+
+    button {
+      flex: 1;
+    }
   }
 
   .laomao-pomodoro-stats {
-    color: var(--slu-std-fg-secondary-color);
+    color: var(--slu-std-fg-muted-color);
+    font-size: 0.8rem;
   }
 }

@@ -209,29 +209,51 @@ inProgress: In Progress...
 insert: Insert
 join_us: Join us!
 laomao:
-  applied: Laomao suite applied. Settings saved.
+  applied: Laomao suite applied. Look at the top of your screen and the bottom of your desktop.
   apply: Apply Laomao Suite
-  apply_confirm: Apply the Laomao suite? Current toolbar, dock and widget settings will be replaced.
-  description: Apply Laomao's desktop beautification setup in one click.
-  external_only_note: The following can only be installed or set in their own apps, and are not built in.
-  manual_steps: Manual steps (Windows settings, not applied by this app)
+  apply_confirm: "This turns on the transparent top bar, the bottom dock, the Laomao theme and four desktop widgets. Your wallpaper and desktop icons stay as they are. You can undo it anytime with Restore Defaults."
+  change_dock: A dock at the bottom of the screen, sized to your apps and always visible.
+  change_theme: "The Laomao theme: a see-through top bar, a translucent dock and 16px rounded corners."
+  change_toolbar: A bar at the top of the screen, always visible.
+  change_widgets: "Four desktop widgets: countdown, to-do, clock and audio bar."
+  description: One click turns your desktop into Laomao's setup. One click puts it back.
+  external_only_note: These are separate apps. Laomao never installs or changes them.
+  external_only_title: Other apps you can theme yourself
+  item_dock: Bottom dock
+  item_theme: Laomao theme
+  item_tiling: Tiling window manager
+  item_toolbar: Top bar
+  keeps_note: Your wallpaper, desktop icons and files are never changed.
+  manual_steps: "Optional: finish the look in Windows settings"
+  minimal_applied: Minimal mode applied. Only the top bar is on.
+  minimal_confirm: "This keeps only the Seelen UI top bar, in its standard look. The dock, the Laomao theme and all desktop widgets are turned off. Your wallpaper and desktop icons stay as they are."
   minimal_mode: Minimal Mode
-  minimal_mode_description: System settings plus a transparent taskbar only. Almost no memory usage.
+  minimal_mode_description: "Minimal Mode keeps only the top bar, in the standard Seelen UI look: no dock, no theme, no widgets, almost no memory use."
+  optional_widgets_hint: Turn these on one by one under Resources > Widgets.
+  optional_widgets_title: Optional widgets (off by default)
+  reapply: Apply Again
   restore: Restore Defaults
-  restore_confirm: Remove the beautification and restore the default desktop?
-  restored: Defaults restored. Settings saved.
-  tiling_note: Tiling window manager is off by default in Seelen UI.
+  restore_confirm: "This turns off the dock, the Laomao theme and every Laomao widget, and puts the top bar back to Seelen UI defaults. Your wallpaper and desktop icons are not touched."
+  restore_description: Turns off everything this page turned on. Your wallpaper and desktop icons are not touched.
+  restore_manual_title: Changed things in Windows settings by hand? Undo them here
+  restored: Defaults restored. The dock and widgets are off.
+  state_off: "Off"
+  state_on: "On"
+  status_applied: Applied
+  status_not_applied: Not applied
+  status_title: What is on right now
+  suite_widgets_title: Widgets in the suite
+  tiling_attention: On, the suite expects it off
   title: Laomao One-Click Suite
-  widgets_audio: Audio bar widget
-  widgets_calendar: Calendar widget
-  widgets_clock: Clock widget
-  widgets_countdown: Countdown widget
-  widgets_launcher: Launcher widget
-  widgets_notes: Notes widget
-  widgets_pomodoro: Pomodoro widget
-  widgets_todo: To-do widget
-  widgets_off: Disabled
-  widgets_on: Enabled — shows on the desktop
+  what_changes_title: What changes
+  widgets_audio: Audio bar
+  widgets_calendar: Calendar
+  widgets_clock: Clock
+  widgets_countdown: Countdown
+  widgets_launcher: Launcher
+  widgets_notes: Notes
+  widgets_pomodoro: Pomodoro
+  widgets_todo: To-do
 loading: Loading...
 miscellaneous: Miscellaneous
 monitors_configurations:

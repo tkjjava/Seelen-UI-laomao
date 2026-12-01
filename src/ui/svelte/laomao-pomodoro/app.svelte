@@ -15,22 +15,39 @@
   });
 </script>
 
-<div class="laomao-pomodoro" role="timer" aria-label={$t("pomodoro_label")}>
+<div
+  class="laomao-pomodoro"
+  data-phase={globalState.phase}
+  data-running={globalState.running}
+  role="timer"
+  aria-label={$t("pomodoro_label")}
+>
   <div class="laomao-pomodoro-phase">
     {globalState.phase === "focus" ? $t("pomodoro_focus") : $t("pomodoro_break")}
   </div>
   <div class="laomao-pomodoro-clock">{clock}</div>
+  <div
+    class="laomao-pomodoro-progress"
+    role="progressbar"
+    aria-label={$t("pomodoro_progress")}
+    aria-valuenow={Math.round(globalState.progress * 100)}
+    aria-valuemin={0}
+    aria-valuemax={100}
+    style="--progress: {globalState.progress}"
+  >
+    <div class="laomao-pomodoro-progress-fill"></div>
+  </div>
   <div class="laomao-pomodoro-actions">
     {#if globalState.running}
-      <button type="button" data-skin="button" onclick={() => globalState.pause()}>
+      <button type="button" data-skin="solid" onclick={() => globalState.pause()}>
         {$t("pomodoro_pause")}
       </button>
     {:else}
-      <button type="button" data-skin="button" onclick={() => globalState.start()}>
+      <button type="button" data-skin="solid" onclick={() => globalState.start()}>
         {$t("pomodoro_start")}
       </button>
     {/if}
-    <button type="button" data-skin="button" onclick={() => globalState.reset()}>
+    <button type="button" data-skin="default" onclick={() => globalState.reset()}>
       {$t("pomodoro_reset")}
     </button>
   </div>

@@ -1,34 +1,50 @@
 // Laomao notes — default theme styles.
 //
-// A note needs a readable surface, so unlike the other Laomao widgets it
-// uses a standard card surface instead of drawing directly on the wallpaper.
+// Shared look of every Laomao desktop widget: one opaque card on the
+// wallpaper (base surface, --radius-m, --shadow-m, --spacing-m padding).
+// The writing area is one elevation level up (raised surface), no frame.
+
+body:has(> #root > .laomao-notes) {
+  background-color: transparent;
+}
 
 .laomao-notes {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-2xs);
-  padding: var(--spacing-xs);
-  background: var(--slu-std-bg-color);
-  border-radius: var(--radius-l);
+  gap: var(--spacing-xs);
+  min-width: 14rem;
+  min-height: 10rem;
+  margin: 10px; // room for the card shadow inside the widget window
+  padding: var(--spacing-m);
+  background-color: var(--slu-std-bg-color);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-m);
   color: var(--slu-std-fg-color);
-  min-height: 8rem;
-  min-width: 12rem;
 
   .laomao-notes-title {
     color: var(--slu-std-fg-secondary-color);
     font-weight: 600;
   }
 
-  textarea {
-    background: var(--slu-std-bg-light-color);
-    border: 1px solid var(--slu-std-bg-dark-color);
+  .laomao-notes-text {
+    flex: 1;
+    min-height: 7rem;
+    padding: var(--spacing-xs);
+    background-color: var(--slu-std-bg-light-color);
+    border: none;
     border-radius: var(--radius-s);
     color: var(--slu-std-fg-color);
-    flex: 1;
     font: inherit;
-    min-height: 6rem;
-    outline: none;
-    padding: 0.25em 0.5em;
+    line-height: 1.5;
     resize: none;
+
+    &::placeholder {
+      color: var(--slu-std-fg-muted-color);
+    }
+  }
+
+  // Empty note: the writing area sinks one level so the hint reads as a hint.
+  &[data-empty="true"] .laomao-notes-text {
+    background-color: var(--slu-std-bg-dark-color);
   }
 }

@@ -14,7 +14,7 @@ $effect.root(() => {
 });
 
 // One shared board: every instance (and the Dynamic Island in v2 phase 2)
-// reads the same key, matching Lume's single todo board model.
+// reads the same key, a single shared todo board.
 const STORAGE_KEY = "laomao:todo:board";
 
 export interface TodoItem {

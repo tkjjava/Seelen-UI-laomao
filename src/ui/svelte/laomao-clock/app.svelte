@@ -38,7 +38,13 @@
   });
 
   // Individual characters of the time string, for the flip / pixel styles.
-  let timeChars = $derived(timeText(now).split(""));
+  // Only digits get a tile; ":", spaces and AM/PM marks stay plain so a
+  // 12-hour time with seconds does not turn into a row of empty boxes.
+  let timeChars = $derived(
+    timeText(now)
+      .split("")
+      .map((ch) => ({ ch, digit: /\d/.test(ch), space: /\s/.test(ch) })),
+  );
 </script>
 
 <div
@@ -51,24 +57,39 @@
   {:else if globalState.style === "progress"}
     <div class="laomao-clock-time">{timeText(now)}</div>
     <div class="laomao-clock-date">{dateText(now)}</div>
-    <div class="laomao-clock-progress" role="progressbar" aria-valuenow={Math.round(dayProgress * 100)} aria-valuemin={0} aria-valuemax={100}>
-      <div class="laomao-clock-progress-fill" style="width: {dayProgress * 100}%"></div>
+    <div
+      class="laomao-clock-progress"
+      role="progressbar"
+      aria-valuenow={Math.round(dayProgress * 100)}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      style="--progress: {dayProgress}"
+    >
+      <div class="laomao-clock-progress-fill"></div>
     </div>
   {:else if globalState.style === "date"}
     <div class="laomao-clock-date laomao-clock-date--large">{dateText(now)}</div>
     <div class="laomao-clock-time laomao-clock-time--small">{timeText(now)}</div>
   {:else if globalState.style === "flip"}
     <div class="laomao-clock-flip" aria-hidden="true">
-      {#each timeChars as ch}
-        <span class="laomao-clock-flip-char" class:laomao-clock-flip-char--sep={ch === ":"}>{ch}</span>
+      {#each timeChars as c}
+        <span
+          class="laomao-clock-flip-char"
+          class:laomao-clock-flip-char--sep={!c.digit}
+          class:laomao-clock-char--space={c.space}>{c.ch}</span
+        >
       {/each}
     </div>
     <span class="laomao-clock-sr-only">{timeText(now)}</span>
     <div class="laomao-clock-date">{dateText(now)}</div>
   {:else if globalState.style === "pixel"}
     <div class="laomao-clock-pixel" aria-hidden="true">
-      {#each timeChars as ch}
-        <span class="laomao-clock-pixel-char" class:laomao-clock-pixel-char--sep={ch === ":"}>{ch}</span>
+      {#each timeChars as c}
+        <span
+          class="laomao-clock-pixel-char"
+          class:laomao-clock-pixel-char--sep={!c.digit}
+          class:laomao-clock-char--space={c.space}>{c.ch}</span
+        >
       {/each}
     </div>
     <span class="laomao-clock-sr-only">{timeText(now)}</span>

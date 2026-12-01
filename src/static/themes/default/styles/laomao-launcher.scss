@@ -1,63 +1,76 @@
 // Laomao launcher — default theme styles.
 //
-// No background surface: a desktop widget draws directly on the wallpaper.
-// Legibility comes from the design-system exception for text drawn over
-// dynamic images (text-shadow).
+// Shared look of every Laomao desktop widget: one opaque card on the
+// wallpaper (base surface, --radius-m, --shadow-m, --spacing-m padding).
+
+body:has(> #root > .laomao-launcher) {
+  background-color: transparent;
+}
 
 .laomao-launcher {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-2xs);
-  padding: var(--spacing-xs);
+  gap: var(--spacing-xs);
+  width: 20rem;
+  margin: 10px; // room for the card shadow inside the widget window
+  padding: var(--spacing-m);
+  background-color: var(--slu-std-bg-color);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-m);
   color: var(--slu-std-fg-color);
 
   .laomao-launcher-search {
-    min-width: 12rem;
+    color: var(--slu-std-fg-color);
   }
 
   .laomao-launcher-empty {
-    color: var(--slu-std-fg-secondary-color);
-    text-shadow: 0 1px 6px hsl(var(--shadow-color) / 0.55);
+    padding: var(--spacing-xl) var(--spacing-xs);
+    color: var(--slu-std-fg-muted-color);
+    font-size: 0.8rem;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
 
+  // The full start menu can be hundreds of apps: scroll inside the card
+  // instead of growing the widget window past the screen.
   .laomao-launcher-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
     gap: var(--spacing-2xs);
+    max-height: 20rem;
+    overflow-y: auto;
   }
 
   .laomao-launcher-app {
-    display: flex;
     flex-direction: column;
-    align-items: center;
     gap: var(--spacing-2xs);
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: var(--spacing-2xs);
+    min-width: 0;
+    padding: var(--spacing-xs) var(--spacing-2xs);
+    color: var(--slu-std-fg-color);
   }
 
+  // Letter tile on a raised surface: every app is equal, so none is accented.
   .laomao-launcher-icon {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 2.5rem;
     height: 2.5rem;
-    background: var(--slu-std-ui-color);
-    border-radius: var(--radius-m);
-    color: var(--slu-std-ui-fg-color);
+    background-color: var(--slu-std-bg-light-color);
+    border-radius: var(--radius-s);
+    box-shadow: var(--shadow-s);
+    color: var(--slu-std-fg-secondary-color);
     font-size: 1.25rem;
     font-weight: 600;
   }
 
   .laomao-launcher-name {
+    width: 100%;
+    overflow: hidden;
     color: var(--slu-std-fg-color);
     font-size: 0.75rem;
-    overflow: hidden;
     text-align: center;
     text-overflow: ellipsis;
-    text-shadow: 0 1px 6px hsl(var(--shadow-color) / 0.55);
     white-space: nowrap;
-    width: 100%;
   }
 }

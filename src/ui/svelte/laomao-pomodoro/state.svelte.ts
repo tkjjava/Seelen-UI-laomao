@@ -55,6 +55,8 @@ export type PomodoroPhase = "focus" | "break";
 
 let phase = $state<PomodoroPhase>("focus");
 let remainingSeconds = $state(25 * 60);
+// Length of the current phase as it started, for the progress bar only.
+let phaseTotalSeconds = $state(25 * 60);
 let running = $state(false);
 let timer: ReturnType<typeof setInterval> | undefined;
 
@@ -91,6 +93,12 @@ class State {
     return remainingSeconds;
   }
 
+  /** 0..1 share of the current phase already elapsed (display only). */
+  get progress(): number {
+    if (phaseTotalSeconds <= 0) return 0;
+    return Math.min(Math.max(1 - remainingSeconds / phaseTotalSeconds, 0), 1);
+  }
+
   get finishedToday(): number {
     return stats.date === todayKey() ? stats.finished : 0;
   }
@@ -113,6 +121,7 @@ class State {
     this.pause();
     phase = "focus";
     remainingSeconds = this.focusMinutes * 60;
+    phaseTotalSeconds = remainingSeconds;
   }
 
   private tick(): void {
@@ -130,6 +139,7 @@ class State {
       phase = "focus";
     }
     remainingSeconds = phaseSeconds(phase, this.focusMinutes, this.breakMinutes);
+    phaseTotalSeconds = remainingSeconds;
   }
 }
 

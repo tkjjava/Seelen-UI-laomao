@@ -8,13 +8,16 @@
   });
 </script>
 
-<div class="laomao-notes" aria-label={$t("notes_label")}>
+<div class="laomao-notes" data-empty={globalState.text.length === 0} role="group" aria-label={$t("notes_label")}>
   {#if globalState.showTitle}
     <div class="laomao-notes-title">{$t("notes_label")}</div>
   {/if}
   <textarea
+    class="laomao-notes-text"
     value={globalState.text}
     placeholder={$t("notes_placeholder")}
+    aria-label={$t("notes_label")}
+    spellcheck="false"
     oninput={(event) => globalState.setText(event.currentTarget.value)}
   ></textarea>
 </div>

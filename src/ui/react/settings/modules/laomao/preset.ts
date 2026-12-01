@@ -19,7 +19,7 @@ export const LAOMAO_THEME_ID = "@laomao/theme";
 /** Desktop widget ids (built-in Laomao widgets, enabled explicitly by the entry page). */
 export const LAOMAO_AUDIO_BAR_ID = "@laomao/audio-bar" as WidgetId;
 export const LAOMAO_CLOCK_ID = "@laomao/clock" as WidgetId;
-/** v2 widgets (Lume-inspired). Countdown and to-do join the default suite; the rest are opt-in. */
+/** v2 widgets. Countdown and to-do join the default suite; the rest are opt-in. */
 export const LAOMAO_COUNTDOWN_ID = "@laomao/countdown" as WidgetId;
 export const LAOMAO_TODO_ID = "@laomao/todo" as WidgetId;
 export const LAOMAO_POMODORO_ID = "@laomao/pomodoro" as WidgetId;

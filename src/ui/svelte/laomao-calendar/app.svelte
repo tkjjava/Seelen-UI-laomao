@@ -50,6 +50,11 @@
     );
   });
 
+  let isCurrentMonth = $derived.by(() => {
+    const today = new Date();
+    return globalState.viewYear === today.getFullYear() && globalState.viewMonth === today.getMonth();
+  });
+
   function lunarDay(date: Date): string {
     try {
       return new Intl.DateTimeFormat("zh-CN-u-ca-chinese", { day: "numeric" }).format(date);
@@ -59,17 +64,42 @@
   }
 </script>
 
-<div class="laomao-calendar" role="grid" aria-label={$t("calendar_label")}>
+<div class="laomao-calendar" role="group" aria-label={$t("calendar_label")}>
   <div class="laomao-calendar-head">
-    <button type="button" data-skin="button" onclick={() => globalState.prevMonth()} aria-label={$t("calendar_prev")}>‹</button>
-    <button type="button" class="laomao-calendar-title" onclick={() => globalState.goToday()}>
+    <button
+      type="button"
+      class="laomao-calendar-nav"
+      data-skin="transparent"
+      onclick={() => globalState.prevMonth()}
+      aria-label={$t("calendar_prev")}
+      title={$t("calendar_prev")}
+    >
+      ‹
+    </button>
+    <button
+      type="button"
+      class="laomao-calendar-title"
+      data-skin="transparent"
+      data-current-month={isCurrentMonth}
+      onclick={() => globalState.goToday()}
+      title={$t("calendar_today")}
+    >
       {monthTitle}
     </button>
-    <button type="button" data-skin="button" onclick={() => globalState.nextMonth()} aria-label={$t("calendar_next")}>›</button>
+    <button
+      type="button"
+      class="laomao-calendar-nav"
+      data-skin="transparent"
+      onclick={() => globalState.nextMonth()}
+      aria-label={$t("calendar_next")}
+      title={$t("calendar_next")}
+    >
+      ›
+    </button>
   </div>
-  <div class="laomao-calendar-weekdays">
-    {#each weekdays as day}
-      <span>{day}</span>
+  <div class="laomao-calendar-weekdays" aria-hidden="true">
+    {#each weekdays as day, i}
+      <span class="laomao-calendar-weekday" class:laomao-calendar-weekday--weekend={i >= 5}>{day}</span>
     {/each}
   </div>
   <div class="laomao-calendar-grid">
@@ -78,6 +108,8 @@
         class="laomao-calendar-cell"
         class:laomao-calendar-cell--outside={!cell.inMonth}
         class:laomao-calendar-cell--today={cell.isToday}
+        data-today={cell.isToday}
+        aria-current={cell.isToday ? "date" : undefined}
       >
         <span class="laomao-calendar-day">{cell.date.getDate()}</span>
         {#if globalState.style === "chinese-almanac"}

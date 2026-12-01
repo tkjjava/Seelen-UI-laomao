@@ -23,6 +23,9 @@
     return globalState.daysLeft;
   });
 
+  let soon = $derived(globalState.reminder && daysLeft >= 0 && daysLeft <= 7);
+  let past = $derived(daysLeft < 0);
+
   function openEditor(): void {
     editTitle = globalState.title;
     editDate = globalState.date;
@@ -45,8 +48,10 @@
 
 <div
   class="laomao-countdown laomao-countdown--{globalState.style}"
-  class:laomao-countdown--soon={globalState.reminder && daysLeft >= 0 && daysLeft <= 7}
-  role="img"
+  class:laomao-countdown--soon={soon}
+  class:laomao-countdown--past={past}
+  data-state={past ? "past" : soon ? "soon" : "normal"}
+  role="group"
   aria-label={$t("countdown_label")}
 >
   {#if editing}
@@ -58,21 +63,25 @@
       <span>{$t("countdown_edit_date")}</span>
       <input type="date" data-skin="default" bind:value={editDate} />
     </label>
-    <button type="button" data-skin="button" onclick={save}>{$t("countdown_save")}</button>
+    <button type="button" class="laomao-countdown-save" data-skin="solid" onclick={save}>
+      {$t("countdown_save")}
+    </button>
   {:else}
-    <!-- svelte-ignore a11y_click_events_have_key_events -->
-    <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div
       class="laomao-countdown-view"
       role="button"
       tabindex="0"
+      title={$t("countdown_edit_hint")}
       onclick={openEditor}
       onkeydown={(event) => {
-        if (event.key === "Enter" || event.key === " ") openEditor();
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openEditor();
+        }
       }}
     >
-      <div class="laomao-countdown-number">{Math.abs(daysLeft)}</div>
       <div class="laomao-countdown-title">{globalState.title}</div>
+      <div class="laomao-countdown-number">{Math.abs(daysLeft)}</div>
       <div class="laomao-countdown-label">{label()}</div>
     </div>
   {/if}

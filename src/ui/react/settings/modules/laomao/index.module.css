@@ -1,0 +1,232 @@
+/*
+ * Laomao One-Click Suite page.
+ * The settings app does not load themes, so --slu-std-* is not available
+ * here; the equivalent scale tokens are used instead (see the design doc,
+ * "token mapping"). Tokens only: no hex, no rgb(), no px radius/spacing.
+ * Accent comes from antd's primary color, which the settings app already
+ * binds to the Windows accent (app.tsx, colorPrimary).
+ */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-m);
+}
+
+/* Card: one level up from the page, 16px corners, no border, no shadow. */
+.card {
+  padding: var(--spacing-l);
+  border-radius: var(--radius-l);
+  background-color: var(--color-gray-50);
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-s);
+}
+
+.heroHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-s);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-gray-900);
+}
+
+.lead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-gray-700);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-2xs);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-gray-600);
+}
+
+/* Status pill in the hero */
+.pill {
+  flex-shrink: 0;
+  padding: var(--spacing-2xs) var(--spacing-s);
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+
+  &[data-tone="on"] {
+    background-color: var(--color-green-100);
+    color: var(--color-green-800);
+  }
+
+  &[data-tone="off"] {
+    background-color: var(--color-gray-100);
+    color: var(--color-gray-700);
+  }
+}
+
+/* Card headings */
+.cardTitle {
+  margin: 0 0 var(--spacing-xs);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-gray-900);
+}
+
+.subTitle {
+  margin: var(--spacing-m) 0 var(--spacing-2xs);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-gray-600);
+}
+
+/* "What changes" list */
+.changeList {
+  margin: 0;
+  padding-left: var(--spacing-l);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+  line-height: 1.5;
+  color: var(--color-gray-800);
+}
+
+.keep {
+  margin: var(--spacing-s) 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-gray-700);
+}
+
+/* Status rows */
+.statusList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.statusRow {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-2xs) 0;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-gray-400);
+}
+
+.statusLabel {
+  color: var(--color-gray-900);
+}
+
+.statusState {
+  font-size: 0.8rem;
+  color: var(--color-gray-600);
+}
+
+.statusRow[data-tone="on"] {
+  .statusDot {
+    background-color: var(--color-green-600);
+  }
+
+  .statusState {
+    color: var(--color-green-800);
+  }
+}
+
+.statusRow[data-tone="attention"] {
+  .statusDot {
+    background-color: var(--color-yellow-600);
+  }
+
+  .statusState {
+    color: var(--color-yellow-800);
+  }
+}
+
+/* Folded sections */
+.fold,
+.innerFold {
+  > .foldSummary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-gray-900);
+  }
+
+  &[open] > .foldSummary {
+    margin-bottom: var(--spacing-xs);
+  }
+}
+
+.innerFold {
+  margin-top: var(--spacing-s);
+}
+
+.stepList,
+.externalList {
+  margin: 0;
+  padding-left: var(--spacing-l);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+  line-height: 1.5;
+  color: var(--color-gray-800);
+}
+
+.externalList {
+  margin-top: var(--spacing-xs);
+
+  > li {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.externalName {
+  font-weight: 600;
+}
+
+.externalNote {
+  font-size: 0.8rem;
+  color: var(--color-gray-600);
+}
+
+/* Restore: last card, same surface, danger lives only on the button */
+.restore {
+  /* hook only: no extra surface, keeps .card look */
+}
+
+.restoreHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-m);
+
+  .cardTitle {
+    margin-bottom: var(--spacing-2xs);
+  }
+}
